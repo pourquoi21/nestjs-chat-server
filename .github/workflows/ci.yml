@@ -1,0 +1,12 @@
+name: Grid-Talk CI
+
+on:
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Hello CI
+        run: echo "My first CI workflow"
