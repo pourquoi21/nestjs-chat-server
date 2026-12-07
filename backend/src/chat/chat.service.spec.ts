@@ -117,7 +117,7 @@ describe('ChatService', () => {
         expect(mockQueryRunner.rollbackTransaction)
             .not.toHaveBeenCalled();
 
-        expect(result.content).toBe('CI 실패 검증');
+        expect(result.content).toBe(content);
     });
 
     it('메시지 저장 실패시 트랜잭션 롤백', async () => {
