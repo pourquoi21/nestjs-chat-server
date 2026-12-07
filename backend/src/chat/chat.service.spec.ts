@@ -114,6 +114,9 @@ describe('ChatService', () => {
         expect(mockQueryRunner.release)
             .toHaveBeenCalledTimes(1);
 
+        expect(mockQueryRunner.rollbackTransaction)
+            .not.toHaveBeenCalled();
+
         expect(result.content).toBe(content);
     });
 
