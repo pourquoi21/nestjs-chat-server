@@ -73,11 +73,9 @@ describe('ChatService', () => {
                 ]
             }).compile();
 
-        console.log('Made module');
 
         service = module.get<ChatService>(ChatService);
 
-        console.log('Assigned Service');
     });
 
     it('메시지 저장 시 채팅방의 마지막 메시지 갱신', async () => {
@@ -85,8 +83,6 @@ describe('ChatService', () => {
         const room_id = 10;
         const sender_id = 1;
         const content = '안녕';
-
-        console.log('service: ' , service);
 
         const result = await service.saveMessage(
             room_id,
@@ -145,5 +141,41 @@ describe('ChatService', () => {
 
         expect(mockQueryRunner.release)
         .toHaveBeenCalledTimes(1);
+    })
+
+    it('메시지 저장 성공 후 채팅방 갱신 실패시 롤백', async () => {
+        
+        const room_id = 10;
+        const sender_id = 1;
+        const content = '안녕';
+
+        mockQueryRunner.manager.update
+            .mockRejectedValueOnce(new Error('채팅방 갱신 실패'));
+
+        await expect(service.saveMessage(room_id, sender_id, content)
+        ).rejects.toThrow('채팅방 갱신 실패');
+        
+        expect(mockQueryRunner.manager.save)
+            .toHaveBeenCalledWith(ChatMessage, {
+                room_id,
+                sender_id,
+                content
+            }
+        );
+
+        expect(mockQueryRunner.manager.save)
+            .toHaveBeenCalledTimes(1);
+
+        expect(mockQueryRunner.manager.update)
+            .toHaveBeenCalledTimes(1);
+
+        expect(mockQueryRunner.commitTransaction)
+            .not.toHaveBeenCalled();
+        
+        expect(mockQueryRunner.rollbackTransaction)
+            .toHaveBeenCalledTimes(1);
+
+        expect(mockQueryRunner.release)
+            .toHaveBeenCalledTimes(1);
     })
 });
