@@ -77,6 +77,10 @@ export class ChatService {
       memberships.map(async (membership) => {
         const room = membership.room;
 
+        const visibleLastMessage =
+          room.last_message_at != null &&
+          room.last_message_at >= membership.joined_at;
+
         const unreadCount = await this.chatRepository.count({
           where: {
             room_id: room.id,
@@ -87,6 +91,12 @@ export class ChatService {
 
         return {
           ...room,
+          last_message: visibleLastMessage
+          ? room.last_message
+          : null,
+          last_message_at: visibleLastMessage
+          ? room.last_message_at
+          : null,
           unread_count: unreadCount,
         } as ChatRoomWithReadStatus;
       })
