@@ -28,7 +28,7 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
-        run: npm test -- chat.service.spec.test
+        run: npm test -- chat.service.spec.ts
 
       - name: Build backend
         run: npm run build
