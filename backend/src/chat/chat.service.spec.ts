@@ -114,7 +114,7 @@ describe('ChatService', () => {
         expect(mockQueryRunner.release)
             .toHaveBeenCalledTimes(1);
 
-        expect(result.content).toBe('CI실패 검증');
+        expect(result.content).toBe(content);
     });
 
     it('메시지 저장 실패시 트랜잭션 롤백', async () => {
